@@ -554,10 +554,12 @@
       // ============================================================
       // CONFIGURACIÓN DEL HUB
       // - PORTERO: la entrada se valida en vivo contra el portero
-      //   (Apps Script) con GET simple. Ningún correo ni
-      //   ninguna clave vive en esta página: el portero revisa la
-      //   hoja "Regalos Chacao - Registro de alumnas" y también
-      //   registra los ingresos y las acciones de cada alumna.
+      //   (Apps Script) vía JSONP (etiqueta <script>), porque el
+      //   navegador bloquea la respuesta de Google por CORS cuando
+      //   se usa fetch. Ningún correo ni ninguna clave vive en
+      //   esta página: el portero revisa la hoja "Regalos Chacao -
+      //   Registro de alumnas" y también registra los ingresos y
+      //   las acciones de cada alumna.
       // - BLOQUEO_POR_DIA: activado. Cada regalo se desbloquea en su día:
       //   Día 1 el 2 dic, Día 2 el 3 dic, Día 3 el 4 dic, Día 4 el 5 dic,
       //   Día 5 el 6 dic, Día 6 el 7 dic y Día 7 el 8 dic de 2026.
@@ -886,17 +888,60 @@
       // la página está abierta. Sirve para registrar sus acciones.
       var sesion = { nombre: "", correo: "" };
 
-      // Llamada GET simple al portero para validar.
+      // Llamada JSONP al portero para validar: se crea una etiqueta
+      // <script> con un callback global único; el portero responde
+      // llamando a esa función con el resultado {ok, nombre, veces,
+      // motivo}. Al terminar se borra el callback y la etiqueta.
+      // Si pasan 15 segundos sin respuesta, se rechaza la promesa y
+      // la puerta muestra "No se pudo conectar, inténtalo de nuevo".
       function porteroValidar(nombre, correo, clave) {
-        return fetch(PORTERO_URL + "?accion=validar&nombre=" + encodeURIComponent(nombre) + "&correo=" + encodeURIComponent(correo) + "&clave=" + encodeURIComponent(clave));
+        return new Promise(function (resolve, reject) {
+          var cbName = "chacaoCb" + Date.now() + Math.floor(Math.random() * 1000000);
+          var script = document.createElement("script");
+          var terminado = false;
+          function limpiar() {
+            if (terminado) return;
+            terminado = true;
+            clearTimeout(timer);
+            try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+            if (script.parentNode) script.parentNode.removeChild(script);
+          }
+          var timer = setTimeout(function () {
+            limpiar();
+            reject(new Error("sin respuesta del portero"));
+          }, 15000);
+          window[cbName] = function (data) {
+            limpiar();
+            resolve(data);
+          };
+          script.onerror = function () {
+            limpiar();
+            reject(new Error("error al cargar el portero"));
+          };
+          script.src = PORTERO_URL + "?accion=validar&nombre=" + encodeURIComponent(nombre) + "&correo=" + encodeURIComponent(correo) + "&clave=" + encodeURIComponent(clave) + "&callback=" + cbName;
+          document.body.appendChild(script);
+        });
       }
 
       // Registra una acción de la alumna en la pestaña Acciones.
-      // Es "dispara y olvida": si falla, la página sigue igual.
+      // También va por JSONP con una etiqueta <script>, en modo
+      // "dispara y olvida": no se espera la respuesta; el callback
+      // global solo sirve para limpiarse a sí mismo y a la etiqueta.
+      // Si falla, la página sigue igual.
       function registrarAccion(accionDetalle, detalle, dia) {
         if (!sesion.correo) return;
         try {
-          fetch(PORTERO_URL + "?accion=registrar&accion_detalle=" + encodeURIComponent(accionDetalle) + "&detalle=" + encodeURIComponent(detalle || "") + "&dia=" + encodeURIComponent(dia || "") + "&nombre=" + encodeURIComponent(sesion.nombre) + "&correo=" + encodeURIComponent(sesion.correo)).then(function () {}, function () {});
+          var cbName = "chacaoReg" + Date.now() + Math.floor(Math.random() * 1000000);
+          var script = document.createElement("script");
+          function limpiar() {
+            try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+            if (script.parentNode) script.parentNode.removeChild(script);
+          }
+          window[cbName] = function () { limpiar(); };
+          script.onerror = function () { limpiar(); };
+          setTimeout(limpiar, 30000); // limpieza de respaldo si la respuesta no llega
+          script.src = PORTERO_URL + "?accion=registrar&accion_detalle=" + encodeURIComponent(accionDetalle) + "&detalle=" + encodeURIComponent(detalle || "") + "&dia=" + encodeURIComponent(dia || "") + "&nombre=" + encodeURIComponent(sesion.nombre) + "&correo=" + encodeURIComponent(sesion.correo) + "&callback=" + cbName;
+          document.body.appendChild(script);
         } catch (err) { /* el registro nunca frena la página */ }
       }
 
@@ -1021,7 +1066,6 @@
         var textoBoton = submitBtn.textContent;
         submitBtn.textContent = "Entrando…";
         porteroValidar(nombre, correo, clave)
-          .then(function (resp) { return resp.json(); })
           .then(function (data) {
             submitBtn.disabled = false;
             submitBtn.textContent = textoBoton;
