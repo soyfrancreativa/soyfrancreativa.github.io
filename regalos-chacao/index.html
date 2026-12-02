@@ -130,9 +130,12 @@
       header.hero p { margin: 0; color: var(--on-purple-soft); font-size: 1rem; line-height: 1.6; }
       @media (min-width: 720px) { header.hero p { max-width: 520px; } }
       header.hero p strong { color: var(--on-purple); }
-      /* Foto de Franyeli navideña: cuadrada 1080 x 1080, bordes redondeados (nada circular) */
+      /* Foto de Franyeli navideña: cuadrada 1080 x 1080, bordes redondeados (nada circular).
+         Tamaño fijo cuadrado (máx. 320 x 320 px): align-self impide que la rejilla la
+         estire en alto para igualar la columna de texto. */
       .santa-photo {
-        aspect-ratio: 1 / 1; width: 100%; max-width: 320px; margin: 0 auto;
+        aspect-ratio: 1 / 1; width: 100%; max-width: 320px; height: auto; max-height: 320px;
+        margin: 0 auto; align-self: center; justify-self: center; flex: none;
         border-radius: 24px; display: block; object-fit: cover;
         box-shadow: var(--shadow);
       }
