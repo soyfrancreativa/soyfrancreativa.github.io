@@ -552,18 +552,16 @@
       //   esta página: el portero revisa la hoja "Regalos Chacao -
       //   Registro de alumnas" y también registra los ingresos y
       //   las acciones de cada alumna.
-      // - BLOQUEO_POR_DIA: desactivado temporalmente para pruebas.
-      //   Todos los días (1 al 7) están abiertos y clicables para que
-      //   Franyeli revise todo el contenido. Para volver a bloquear,
-      //   poner BLOQUEO_POR_DIA en true: cada regalo se desbloquea en
-      //   su día (Día 1 el 2 dic, Día 2 el 2 dic, Día 3 el 4 dic,
-      //   Día 4 el 5 dic, Día 5 el 6 dic, Día 6 el 7 dic y Día 7 el 8 dic de 2026).
+      // - BLOQUEO_POR_DIA: activado. Solo el Día 1 está abierto;
+      //   cada regalo se desbloquea en su día (Día 1 el 2 dic,
+      //   Día 2 el 3 dic, Día 3 el 4 dic, Día 4 el 5 dic, Día 5 el 6 dic,
+      //   Día 6 el 7 dic y Día 7 el 8 dic de 2026).
       // - FOTO DE SANTA: cuando Franyeli suba su montaje (cuadrada
       //   1080 x 1080 px), se reemplaza el marcador .santa-photo del
       //   encabezado por la imagen, con border-radius redondeado.
       // ============================================================
       var PORTERO_URL = "https://script.google.com/macros/s/AKfycbyKI9-80di0BX7uokUmDqAvGP23F_SzXe9-7jiJvewWyLLKEUbpqf9mE6Eo6tDGISu2/exec";
-      var BLOQUEO_POR_DIA = false;
+      var BLOQUEO_POR_DIA = true;
       var FECHA_DIA_1 = "2026-12-02"; // formato "AAAA-MM-DD"
 
       var REGALOS = [
@@ -942,10 +940,9 @@
 
       function fechaAbreDia(dia) {
         var inicio = new Date(FECHA_DIA_1 + "T00:00:00");
-        // Día 2 desbloqueado el mismo 2 dic que el Día 1; los demás
-        // días mantienen su fecha: Día 3 el 4, Día 4 el 5, Día 5 el 6,
-        // Día 6 el 7 y Día 7 el 8 de diciembre.
-        if (dia === 2) return inicio;
+        // Calendario original: Día 1 el 2 dic, Día 2 el 3 dic,
+        // Día 3 el 4 dic, Día 4 el 5 dic, Día 5 el 6 dic,
+        // Día 6 el 7 dic y Día 7 el 8 dic de 2026.
         return new Date(inicio.getTime() + (dia - 1) * 86400000);
       }
       function diaDesbloqueado(dia) {
@@ -1024,6 +1021,7 @@
             b.innerHTML =
               '<span class="gift-lock-icon" aria-hidden="true">' + ICONO_CANDADO + '</span>' +
               '<span>REGALO DÍA ' + r.dia + '</span>' +
+              '<span class="gift-lock-date" style="font-weight:800;">Muy pronto</span>' +
               '<span class="gift-lock-date">Se desbloquea el ' + textoDesbloqueo(r.dia) + '</span>';
           } else {
             b.className = "gift-btn" + (opened[r.dia] ? " opened" : "");
