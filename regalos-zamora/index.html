@@ -435,7 +435,7 @@
       .gate-card textarea { min-height: 74px; resize: vertical; }
       .gate-card textarea:focus, .gate-card select:focus { outline: 3px solid var(--yellow); outline-offset: 1px; border-color: transparent; }
       .gate-step-note { background: var(--warn-bg); color: #5c4300; border-radius: 12px; padding: 12px 14px; font-size: .88rem; line-height: 1.5; font-weight: 600; margin: 0 0 6px; }
-      .field-hint { font-size: .82rem; color: var(--ink-soft); font-weight: 600; margin: -4px 0 0; }
+      .field-hint { font-size: .82rem; color: var(--ink-soft); font-weight: 600; margin: -4px 0 0; }       .check-list { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 4px; }       .check-item { display: flex; gap: 10px; align-items: flex-start; background: var(--surface-2); border: 2px solid var(--line); border-radius: 12px; padding: 11px 13px; font-size: .94rem; font-weight: 600; color: var(--ink); cursor: pointer; line-height: 1.4; }       .check-item input[type="checkbox"] { width: 20px; height: 20px; margin-top: 1px; flex-shrink: 0; accent-color: var(--bg-soft); cursor: pointer; }       .check-item small { display: block; font-weight: 600; color: var(--ink-soft); font-size: .82rem; }       .check-otro { width: 100%; font: inherit; font-size: .94rem; padding: 10px 13px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface-2); color: var(--ink); margin-top: 2px; }
 </style>
   </head>
   <body>
@@ -452,7 +452,7 @@
           Solo para alumnas de Zamora
         </span>
         <h1>¡Volvimos! Te traje 3 regalos.</h1>
-        <p>Después de nuestro curso de octubre, aquí tienes <strong>3 regalos, uno por día</strong>, solo para mis alumnas de Zamora. Entra con tu número de WhatsApp y tu clave.</p>
+        <p>¡Celebremos nuestro reencuentro! Aquí tienes <strong>3 regalos, uno por día</strong>, solo para mis alumnas de Zamora. Entra con tu número de WhatsApp y tu clave.</p>
         <form id="gate-form" novalidate>
           <div id="gate-paso1">
             <label for="nombre">Tu nombre</label>
@@ -468,12 +468,12 @@
             <p class="gate-step-note">¡Ya casi! Son 4 preguntas cortas (2 minutos) y es solo esta primera vez. Tus respuestas son solo para mí, para preparar los próximos cursos.</p>
             <label for="quien">¿Quién eres y qué vendes?</label>
             <textarea id="quien" name="quien" placeholder="Tu nombre, tu emprendimiento, qué vendes o qué servicio ofreces"></textarea>
-            <label for="cursos">¿Qué cursos futuros te gustaría tomar conmigo?</label>
-            <textarea id="cursos" name="cursos" placeholder="Cuéntame qué temas o cursos te gustaría que diera próximamente"></textarea>
+            <label>¿Qué cursos futuros te gustaría tomar conmigo? <span style="font-weight:600;">(marca todos los que quieras)</span></label>
+            <div class="check-list" id="cursos-lista"> <label class="check-item"><input type="checkbox" name="cursos" value="Crea, Lanza y Vende" /> Crea, Lanza y Vende <small>Entrada · para lanzar tu producto</small></label> <label class="check-item"><input type="checkbox" name="cursos" value="Canva para Emprendedoras" /> Canva para Emprendedoras <small>Diseña tus publicaciones</small></label> <label class="check-item"><input type="checkbox" name="cursos" value="Fotos y videos para emprendedores (CapCut)" /> Fotos y videos para emprendedores <small>Tomas + editar en CapCut</small></label> <label class="check-item"><input type="checkbox" name="cursos" value="IA para emprendedoras + TU MARCA, EN MODO PRO" /> IA para emprendedoras + TU MARCA, EN MODO PRO <small>Tu marca con IA</small></label> <label class="check-item"><input type="checkbox" name="cursos" value="Asesorías personalizadas" /> Asesorías personalizadas <small>1 a 1 contigo</small></label> <label class="check-item"><input type="checkbox" name="cursos" value="Otro" id="cursos-otro-check" /> Otro</label> <input type="text" class="check-otro" id="cursos-otro-texto" placeholder="¿Cuál otro? Escríbelo aquí" /> </div>
             <label for="precio">¿Cuánto pagarías por un curso conmigo?</label>
             <select id="precio" name="precio">
               <option value="" selected>Elige un precio…</option>
-              <option value="$5">$5</option>
+              
               <option value="$10">$10</option>
               <option value="$15">$15</option>
               <option value="$20">$20</option>
@@ -859,7 +859,7 @@
             });
         } else {
           var quien = document.getElementById("quien").value.trim();
-          var cursos = document.getElementById("cursos").value.trim();
+          var cursosElegidos = []; document.querySelectorAll('#cursos-lista input[name="cursos"]:checked').forEach(function (c) { if (c.value === "Otro") { var otro = document.getElementById("cursos-otro-texto").value.trim(); cursosElegidos.push(otro ? "Otro: " + otro : "Otro"); } else { cursosElegidos.push(c.value); } }); var cursos = cursosElegidos.join(", ");
           var precio = document.getElementById("precio").value;
           var resena = document.getElementById("resena").value.trim();
           if (!quien || !cursos || !precio) {
