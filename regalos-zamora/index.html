@@ -716,7 +716,12 @@
         var f = FECHAS[dia];
         return f ? new Date(f + "T00:00:00") : null;
       }
+      // Acceso completo solo para la cuenta master de Franyeli: 
+      // ve los 3 regalos desde hoy, sin esperar las fechas. Las alumnas 
+      // siguen viendo un regalo por día, según su fecha. 
+      function esMaster() { return sesion.telefono === "04123687076"; } 
       function diaDesbloqueado(dia) {
+        if (esMaster()) return true; 
         if (!BLOQUEO_POR_DIA) return true;
         var f = fechaAbreDia(dia);
         if (!f) return true; // fecha pendiente: abierto (para probar)
