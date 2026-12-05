@@ -128,6 +128,8 @@
       header.hero h1 { font-size: clamp(1.85rem, 5.5vw, 2.7rem); font-weight: 900; line-height: 1.1; margin: 18px 0 14px; }
       header.hero h1 .hl { color: var(--yellow); }
       header.hero p { margin: 0; color: var(--on-purple-soft); font-size: 1rem; line-height: 1.6; }
+      .hero-img { display: block; margin: 0 auto; width: 100%; max-width: 320px; border-radius: 20px; }
+      @media (min-width: 720px) { .hero-img { max-width: none; } }
       @media (min-width: 720px) { header.hero p { max-width: 520px; } }
       header.hero p strong { color: var(--on-purple); }
       /* Foto de Franyeli navideña: cuadrada 1080 x 1080, bordes redondeados (nada circular).
@@ -526,6 +528,9 @@
               <span class="hero-badge">Zamora · 3 días de regalos</span>
               <h1>Ya estoy de vuelta y te traje <span class="hl">3 regalos</span>.</h1>
               <p>Para mis alumnas de Zamora, del curso de octubre: aquí tienes tus <strong>3 regalos</strong>, uno por día. Toca cada botón, ábrelo y léelo aquí mismo, sin salir de la página.</p>
+            </div>
+            <div>
+              <img class="hero-img" src="Fran_navidad.jpg" alt="Franyeli con regalos de Navidad" />
             </div>
           </div>
         </header>
