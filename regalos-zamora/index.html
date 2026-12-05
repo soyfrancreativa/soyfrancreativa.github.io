@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Regalos Zamora — 3 días de regalo · @Soyfrancreativa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #4a148c;
+        --bg-deep: #38096b;
+        --bg-soft: #5e24ad;
+        --surface: #f7f0e1;
+        --surface-2: #fffaf0;
+        --ink: #2e1065;
+        --ink-soft: #5b4a86;
+        --on-purple: #f7f0e1;
+        --on-purple-soft: #d9c9f2;
+        --yellow: #ffc93c;
+        --yellow-ink: #4a2c00;
+        --line: #e3d5b8;
+        --ok: #1e7d4f;
+        --ok-bg: #e0f1e6;
+        --warn-bg: #fdf0c2;
+        --err: #b3261e;
+        --err-bg: #fdeceb;
+        --shadow: 0 10px 30px rgba(20, 2, 50, .35);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #2a0a4e;
+          --bg-deep: #1d0636;
+          --bg-soft: #3c1473;
+          --surface: #f3ead6;
+          --surface-2: #faf3e3;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .55);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Montserrat", system-ui, sans-serif;
+        background:
+          radial-gradient(900px 500px at 110% -10%, rgba(255, 201, 60, .18), transparent 60%),
+          radial-gradient(700px 500px at -10% 30%, rgba(255, 255, 255, .07), transparent 55%),
+          linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+        background-attachment: fixed;
+        color: var(--on-purple);
+        min-height: 100vh;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+      a { color: inherit; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 20px 16px 56px; }
+
+      /* ---------- Acceso ---------- */
+      .gate { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+      .gate-card {
+        background: var(--surface); color: var(--ink);
+        border-radius: 24px; box-shadow: var(--shadow);
+        max-width: 460px; width: 100%; padding: 34px 28px 28px;
+      }
+      .gate-badge {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--yellow); color: var(--yellow-ink);
+        font-weight: 800; font-size: .78rem; letter-spacing: .04em;
+        padding: 7px 14px; border-radius: 999px; text-transform: uppercase;
+      }
+      .gate-card h1 { font-size: 1.65rem; line-height: 1.15; font-weight: 900; margin: 16px 0 10px; }
+      .gate-card p { margin: 0 0 14px; color: var(--ink-soft); font-size: .95rem; line-height: 1.55; }
+      .gate-card label { display: block; font-weight: 700; font-size: .85rem; margin: 18px 0 8px; }
+      .gate-card input[type="tel"],
+      .gate-card input[type="text"],
+      .gate-card input[type="password"] {
+        width: 100%; font: inherit; font-size: 1rem;
+        padding: 12px 14px; border-radius: 12px;
+        border: 2px solid var(--line); background: var(--surface-2); color: var(--ink);
+      }
+      .gate-card input[type="tel"]:focus,
+      .gate-card input[type="text"]:focus,
+      .gate-card input[type="password"]:focus { outline: 3px solid var(--yellow); outline-offset: 1px; border-color: transparent; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+        font: inherit; font-weight: 800; cursor: pointer; border: none;
+        border-radius: 12px; padding: 13px 22px; text-decoration: none;
+        transition: transform .12s ease, box-shadow .12s ease;
+      }
+      .btn:active { transform: scale(.98); }
+      .btn-yellow { background: var(--yellow); color: var(--yellow-ink); box-shadow: 0 6px 16px rgba(255, 201, 60, .35); width: 100%; margin-top: 16px; font-size: 1rem; }
+      .gate-error {
+        display: none; margin-top: 14px; background: var(--err-bg); color: var(--err);
+        border: 1px solid #f3c1bd; border-radius: 12px; padding: 12px 14px;
+        font-size: .88rem; line-height: 1.5; font-weight: 600;
+      }
+      .gate-error.show { display: block; }
+      .gate-help { margin-top: 18px; font-size: .85rem; text-align: center; }
+      .gate-help a { font-weight: 700; color: var(--ink); }
+      .gate-brand { text-align: center; margin-top: 20px; font-size: .8rem; color: var(--ink-soft); font-weight: 600; }
+
+      /* ---------- Hub ---------- */
+      .hub { display: none; }
+      .hub.open { display: block; }
+      .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 2px 0; }
+      .topbar .who { font-size: .85rem; color: var(--on-purple-soft); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .btn-ghost {
+        background: transparent; color: var(--on-purple); border: 2px solid rgba(247, 240, 225, .4);
+        font-size: .82rem; padding: 8px 16px; flex-shrink: 0;
+      }
+
+      /* ---------- Encabezado navideño ---------- */
+      header.hero { padding: 30px 6px 8px; }
+      .hero-grid { display: grid; grid-template-columns: 1fr; gap: 26px; align-items: center; }
+      @media (min-width: 720px) { .hero-grid { grid-template-columns: 1.25fr .75fr; } }
+      .hero-text { text-align: center; }
+      @media (min-width: 720px) { .hero-text { text-align: left; } }
+      .hero-badge {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--yellow); color: var(--yellow-ink);
+        font-weight: 800; font-size: .78rem; letter-spacing: .05em; text-transform: uppercase;
+        padding: 7px 16px; border-radius: 999px;
+      }
+      header.hero h1 { font-size: clamp(1.85rem, 5.5vw, 2.7rem); font-weight: 900; line-height: 1.1; margin: 18px 0 14px; }
+      header.hero h1 .hl { color: var(--yellow); }
+      header.hero p { margin: 0; color: var(--on-purple-soft); font-size: 1rem; line-height: 1.6; }
+      @media (min-width: 720px) { header.hero p { max-width: 520px; } }
+      header.hero p strong { color: var(--on-purple); }
+      /* Foto de Franyeli navideña: cuadrada 1080 x 1080, bordes redondeados (nada circular).
+         Tamaño fijo cuadrado (máx. 320 x 320 px): align-self impide que la rejilla la
+         estire en alto para igualar la columna de texto. */
+      .santa-photo {
+        aspect-ratio: 1 / 1; width: 100%; max-width: 320px; height: auto; max-height: 320px;
+        margin: 0 auto; align-self: center; justify-self: center; flex: none;
+        border-radius: 24px; display: block; object-fit: cover;
+        box-shadow: var(--shadow);
+      }
+
+      .progress-card {
+        background: var(--surface); color: var(--ink);
+        border-radius: var(--radius); box-shadow: var(--shadow);
+        padding: 18px 20px; margin: 26px 0 8px;
+        display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+      }
+      .progress-card .num { font-size: 1.5rem; font-weight: 900; white-space: nowrap; }
+      .progress-card .lbl { font-size: .82rem; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .04em; }
+      .progress-track { flex: 1 1 200px; height: 12px; background: var(--line); border-radius: 999px; overflow: hidden; }
+      .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--bg-soft), var(--bg)); border-radius: 999px; transition: width .5s ease; }
+
+      section.block { margin-top: 34px; }
+      .block-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+      .block-head h2 { font-size: 1.35rem; font-weight: 900; margin: 0; }
+      .block-head span { color: var(--on-purple-soft); font-size: .88rem; font-weight: 600; }
+
+      .video-frame {
+        position: relative; display: block;
+        border-radius: var(--radius); overflow: hidden;
+        box-shadow: var(--shadow); background: #000;
+      }
+      .video-frame img { display: block; width: 100%; height: auto; }
+      .video-frame .play-badge {
+        position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+        width: 76px; height: 76px; border-radius: 50%;
+        background: rgba(255, 201, 60, .95); color: var(--yellow-ink);
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, .45);
+        pointer-events: none;
+      }
+      .video-cta { width: 100%; margin-top: 14px; font-size: 1.02rem; }
+      .video-note { color: var(--on-purple-soft); font-size: .88rem; line-height: 1.55; margin: 12px 2px 0; }
+
+      /* ---------- Regalos (lista vertical, contenido en la página) ---------- */
+      .gifts { display: flex; flex-direction: column; gap: 20px; }
+      .gift {
+        background: var(--surface); color: var(--ink);
+        border-radius: var(--radius); box-shadow: var(--shadow);
+        padding: 22px 20px 20px; display: flex; flex-direction: column; gap: 10px;
+        position: relative;
+      }
+      .gift-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+      .day-chip {
+        background: var(--bg); color: var(--on-purple);
+        font-weight: 800; font-size: .78rem; letter-spacing: .05em; text-transform: uppercase;
+        padding: 6px 12px; border-radius: 999px;
+      }
+      .type-chip {
+        font-size: .75rem; font-weight: 700; color: var(--ink-soft);
+        border: 1.5px solid var(--line); padding: 5px 10px; border-radius: 999px;
+        display: inline-flex; align-items: center; gap: 6px;
+      }
+      .gift h3 { margin: 2px 0 0; font-size: 1.2rem; font-weight: 800; line-height: 1.3; }
+      .gift .intro { margin: 0; color: var(--ink-soft); font-size: .94rem; line-height: 1.55; }
+      .gift .opened-tag {
+        display: none; align-items: center; gap: 7px;
+        font-size: .82rem; font-weight: 800; color: var(--ok);
+      }
+      .gift.opened .opened-tag { display: inline-flex; }
+      /* Candado: oculto por ahora; se activa cuando se bloquee por días */
+      .gift .lock-veil {
+        display: none; position: absolute; inset: 0; border-radius: var(--radius);
+        background: rgba(46, 16, 101, .86); color: var(--on-purple);
+        align-items: center; justify-content: center; flex-direction: column; gap: 8px;
+        text-align: center; padding: 20px; font-weight: 700; z-index: 3;
+      }
+      .gift.locked .lock-veil { display: flex; }
+
+      /* Sección expandible con el contenido completo */
+      .gift-details { border-top: 2px solid var(--line); margin-top: 4px; }
+      .gift-details summary {
+        list-style: none; cursor: pointer;
+        display: flex; align-items: center; justify-content: center; gap: 9px;
+        background: var(--yellow); color: var(--yellow-ink);
+        font-weight: 800; font-size: .97rem;
+        border-radius: 12px; padding: 6px 18px; margin-top: 14px;
+        box-shadow: 0 5px 14px rgba(255, 201, 60, .3);
+      }
+      .gift-details summary::-webkit-details-marker { display: none; }
+      .gift-details summary .chev { transition: transform .2s ease; flex-shrink: 0; }
+      .gift-details[open ] summary .chev { transform: rotate(180deg); }
+      .gift-details[open ] summary { background: var(--surface-2); box-shadow: none; border: 2px solid var(--line); color: var(--ink); }
+      .gift-content { padding: 18px 2px 4px; font-size: .94rem; line-height: 1.6; color: var(--ink); }
+      .gift-content h4 {
+        font-size: 1.02rem; font-weight: 900; margin: 22px 0 8px; color: var(--ink);
+        display: flex; align-items: center; gap: 8px;
+      }
+      .gift-content h4:first-child { margin-top: 2px; }
+      .gift-content h5 { font-size: .93rem; font-weight: 800; margin: 16px 0 6px; color: var(--ink); }
+      .gift-content p { margin: 0 0 10px; color: var(--ink-soft); }
+      .gift-content p strong, .gift-content li strong { color: var(--ink); }
+      .gift-content ul, .gift-content ol { margin: 0 0 12px; padding-left: 22px; color: var(--ink-soft); }
+      .gift-content li { margin-bottom: 6px; }
+      .gift-content a { color: var(--bg-soft); font-weight: 700; }
+      .callout {
+        border-radius: 14px; padding: 14px 16px; margin: 12px 0;
+        font-size: .92rem; line-height: 1.55;
+      }
+      .callout p { margin: 0; color: inherit; }
+      .callout-key { background: var(--warn-bg); color: #5c4300; border: 1.5px solid #ecd27a; }
+      .callout-close { background: var(--bg); color: var(--on-purple); }
+      .callout-close p { color: var(--on-purple); }
+      .callout-close strong { color: var(--yellow); }
+      /* Nada de texto negro sobre morado: dentro de un recuadro morado, todo el texto va en la tonalidad clara (beige) del resto del recuadro, y las negritas en amarillo. Estas reglas van con más especificidad para ganarle a las de .gift-content. */
+      .gift-content .callout-close p,
+      .gift-content .callout-close li { color: var(--on-purple); }
+      .gift-content .callout-close p strong,
+      .gift-content .callout-close li strong,
+      .gift-content .callout-close strong { color: var(--yellow); }
+      .gift-content .callout-close a { color: var(--yellow); }
+      .steps { counter-reset: paso; list-style: none; padding-left: 0 !important; }
+      .steps > li {
+        counter-increment: paso; position: relative;
+        padding-left: 44px; margin-bottom: 12px; min-height: 32px;
+      }
+      .steps > li::before {
+        content: counter(paso); position: absolute; left: 0; top: 0;
+        width: 32px; height: 32px; border-radius: 10px;
+        background: var(--bg); color: var(--on-purple);
+        font-weight: 900; font-size: .95rem;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .res-list { list-style: none; padding-left: 0 !important; }
+      .res-list > li {
+        background: var(--surface-2); border: 1.5px solid var(--line);
+        border-radius: 12px; padding: 11px 14px; margin-bottom: 8px;
+      }
+      .res-list .res-name { font-weight: 800; color: var(--ink); }
+      .res-list .res-note { color: var(--ink-soft); }
+      .check-block { margin-bottom: 14px; }
+      .check-items { list-style: none; padding-left: 0 !important; margin-bottom: 0 !important; }
+      .check-items li {
+        display: flex; gap: 10px; align-items: flex-start;
+        padding: 8px 0; border-bottom: 1px dashed var(--line); margin-bottom: 0;
+      }
+      .check-items li:last-child { border-bottom: none; }
+      .check-num {
+        flex-shrink: 0; width: 26px; height: 26px; border-radius: 8px;
+        background: var(--yellow); color: var(--yellow-ink);
+        font-weight: 900; font-size: .82rem;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .semaforo { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 12px 0; }
+      @media (min-width: 620px) { .semaforo { grid-template-columns: repeat(3, 1fr); } }
+      .semaforo .sem { border-radius: 14px; padding: 14px; text-align: center; }
+      .semaforo .sem .rango { font-size: 1.25rem; font-weight: 900; display: block; }
+      .semaforo .sem .txt { font-size: .85rem; font-weight: 700; }
+      .sem-red { background: var(--err-bg); color: var(--err); }
+      .sem-yellow { background: var(--warn-bg); color: #5c4300; }
+      .sem-green { background: var(--ok-bg); color: var(--ok); }
+      .q-rows { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+      .q-row {
+        display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap;
+        background: var(--surface-2); border: 1.5px solid var(--line);
+        border-radius: 12px; padding: 11px 14px;
+      }
+      .q-row .q { font-weight: 900; color: var(--bg-soft); white-space: nowrap; }
+      .q-row .qt { color: var(--ink-soft); }
+      .q-row .qt strong { color: var(--ink); }
+      .copy-block {
+        background: var(--ink); color: var(--surface);
+        border-radius: 14px; padding: 16px 18px; margin: 12px 0;
+        font-size: .92rem; line-height: 1.65;
+      }
+      .copy-block p { color: var(--surface); margin: 0; }
+      /* Mismo criterio en el bloque oscuro de texto para copiar: nada de texto negro sobre fondo oscuro, todo en la tonalidad clara del bloque. */
+      .gift-content .copy-block p,
+      .gift-content .copy-block li { color: var(--surface); }
+      .gift-content .copy-block p strong,
+      .gift-content .copy-block li strong,
+      .gift-content .copy-block strong { color: var(--surface); }
+      .gift-content .copy-block a { color: var(--yellow); }
+      .btn-copy {
+        background: var(--bg); color: var(--on-purple);
+        font-size: .85rem; padding: 9px 18px; margin: 0 0 14px;
+        box-shadow: 0 4px 12px rgba(74, 20, 140, .28);
+      }
+      .check-box {
+        flex-shrink: 0; width: 22px; height: 22px; margin-top: 2px;
+        border: 2.5px solid var(--ink-soft); border-radius: 6px; background: var(--surface-2);
+      }
+      .quote-block {
+        background: var(--surface-2); border: 1.5px solid var(--line);
+        border-radius: 14px; padding: 16px 18px; margin: 12px 0;
+        font-size: .95rem; line-height: 1.7; color: var(--ink); font-weight: 600;
+      }
+      .dims { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 12px 0; }
+      @media (min-width: 620px) { .dims { grid-template-columns: repeat(3, 1fr); } }
+      .dim { background: var(--surface-2); border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; }
+      .dim .dim-t { font-weight: 900; color: var(--ink); display: block; margin-bottom: 5px; }
+      .dim .dim-d { font-size: .88rem; color: var(--ink-soft); line-height: 1.5; }
+      .timeline { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+      .timeline .tl {
+        display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap;
+        background: var(--surface-2); border: 1.5px solid var(--line);
+        border-radius: 12px; padding: 11px 14px;
+      }
+      .timeline .tl .when { font-weight: 900; color: var(--bg-soft); white-space: nowrap; }
+      .timeline .tl .what { color: var(--ink-soft); }
+      .timeline .tl .what strong { color: var(--ink); }
+      .formula-eg {
+        background: var(--surface-2); border: 1.5px dashed var(--bg-soft);
+        border-radius: 12px; padding: 11px 14px; margin: 0 0 8px;
+        font-weight: 700; color: var(--ink); font-size: .92rem; line-height: 1.55;
+      }
+      .gift-actions { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .btn-doc {
+        background: transparent; color: var(--ink); border: 2px solid var(--line);
+        font-size: .9rem; padding: 10px 18px;
+      }
+      .btn-doc-main {
+        background: var(--bg); color: var(--on-purple);
+        box-shadow: 0 5px 14px rgba(74, 20, 140, .3); font-size: .92rem;
+      }
+
+      .drive-card {
+        margin-top: 34px; background: var(--bg-soft); border: 2px dashed rgba(255, 201, 60, .55);
+        border-radius: var(--radius); padding: 22px 20px; text-align: center;
+      }
+      .drive-card h2 { margin: 0 0 8px; font-size: 1.15rem; font-weight: 900; }
+      .drive-card p { margin: 0 auto 16px; max-width: 520px; color: var(--on-purple-soft); font-size: .92rem; line-height: 1.55; }
+      .btn-outline { border: 2px solid var(--yellow); color: var(--yellow); background: transparent; }
+
+
+      /* ---------- Pestañas (siempre visibles) ---------- */
+      .tabs { display: flex; gap: 10px; margin-top: 16px; position: sticky; top: 10px; z-index: 6; }
+      .tab-btn {
+        flex: 1; font: inherit; font-weight: 800; font-size: .95rem; cursor: pointer;
+        border-radius: 12px; padding: 12px 10px;
+        border: 2px solid rgba(247, 240, 225, .5); background: rgba(46, 16, 101, .72); color: var(--on-purple);
+      }
+      .tab-btn.active { background: var(--yellow); color: var(--yellow-ink); border-color: var(--yellow); }
+
+      /* ---------- Regalos: solo botones ---------- */
+      .gift-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      @media (min-width: 640px) { .gift-grid { grid-template-columns: repeat(3, 1fr); } }
+      .gift-btn {
+        background: var(--surface); color: var(--ink);
+        border: 3px solid transparent; border-radius: var(--radius); box-shadow: var(--shadow);
+        padding: 28px 10px 22px; min-height: 150px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+        font: inherit; font-weight: 900; font-size: 1rem; letter-spacing: .04em; cursor: pointer;
+      }
+      .gift-btn:active { transform: scale(.98); }
+      .gift-btn .gift-emoji { font-size: 3rem; line-height: 1; }
+      .gift-btn.opened { border-color: var(--ok); }
+      .gift-opened { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 800; color: var(--ok); letter-spacing: 0; }
+      .gift-btn.locked {
+        background: #e9e0cd; color: var(--ink-soft);
+        border-color: var(--line); box-shadow: none;
+        cursor: not-allowed; opacity: .92;
+      }
+      .gift-btn.locked:active { transform: none; }
+      .gift-btn.locked .gift-emoji { opacity: .35; filter: grayscale(.4); }
+      .gift-lock-icon {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 46px; height: 46px; border-radius: 50%;
+        background: var(--bg); color: var(--yellow);
+      }
+      .gift-lock-date { font-size: .8rem; font-weight: 700; color: var(--ink-soft); letter-spacing: 0; line-height: 1.45; max-width: 150px; }
+
+      /* ---------- Vista interna de un regalo / contacto ---------- */
+      .detail-card, .contact-card {
+        background: var(--surface); color: var(--ink);
+        border-radius: var(--radius); box-shadow: var(--shadow);
+        padding: 24px 20px; margin-top: 24px;
+      }
+      .detail-card h2 { margin: 12px 0 4px; font-size: 1.4rem; font-weight: 900; line-height: 1.25; }
+      .contact-card { text-align: center; padding: 28px 22px; }
+      .contact-card h2 { margin: 0 0 10px; font-size: 1.45rem; font-weight: 900; }
+      .contact-card p { color: var(--ink-soft); line-height: 1.6; margin: 0 auto 18px; max-width: 480px; font-size: .95rem; }
+      .btn-back {
+        background: transparent; color: var(--on-purple);
+        border: 2px solid rgba(247, 240, 225, .4); font-size: .88rem; padding: 9px 18px; margin-top: 20px;
+      }
+      .btn-yt { width: auto; margin-top: 14px; }
+      .btn-wa { background: #25d366; color: #08351a; box-shadow: 0 6px 16px rgba(37, 211, 102, .3); }
+      [hidden] { display: none !important; }
+
+      footer { margin-top: 40px; text-align: center; color: var(--on-purple-soft); font-size: .88rem; line-height: 1.7; }
+      footer strong { color: var(--on-purple); }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .progress-fill, .gift-details summary .chev, .btn { transition: none; }
+      }
+    
+      /* ---------- Zamora: preguntas integradas en el acceso ---------- */
+      .gate-card textarea, .gate-card select {
+        width: 100%; font: inherit; font-size: 1rem;
+        padding: 12px 14px; border-radius: 12px;
+        border: 2px solid var(--line); background: var(--surface-2); color: var(--ink);
+      }
+      .gate-card textarea { min-height: 74px; resize: vertical; }
+      .gate-card textarea:focus, .gate-card select:focus { outline: 3px solid var(--yellow); outline-offset: 1px; border-color: transparent; }
+      .gate-step-note { background: var(--warn-bg); color: #5c4300; border-radius: 12px; padding: 12px 14px; font-size: .88rem; line-height: 1.5; font-weight: 600; margin: 0 0 6px; }
+      .field-hint { font-size: .82rem; color: var(--ink-soft); font-weight: 600; margin: -4px 0 0; }
+</style>
+  </head>
+  <body>
+
+    <!-- ============ PANTALLA DE ACCESO (integrada, sin Form aparte) ============ -->
+    <!-- Paso 1: Nombre + Teléfono/WhatsApp + Clave (siempre).
+         Paso 2: solo la PRIMERA vez que entras (Día 1): 4 preguntas cortas
+         en esta misma pantalla. Desde la segunda entrada (Día 2 y 3) entras
+         directo con teléfono y clave, sin volver a responder. -->
+    <div class="gate" id="gate">
+      <div class="gate-card">
+        <span class="gate-badge">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M5 12v9h14v-9M12 8s-4.5.2-4.5-2.5C7.5 3 12 3.5 12 8ZM12 8s4.5.2 4.5-2.5C16.5 3 12 3.5 12 8Z"/></svg>
+          Solo para alumnas de Zamora
+        </span>
+        <h1>¡Volvimos! Te traje 3 regalos.</h1>
+        <p>Después de nuestro curso de octubre, aquí tienes <strong>3 regalos, uno por día</strong>, solo para mis alumnas de Zamora. Entra con tu número de WhatsApp y tu clave.</p>
+        <form id="gate-form" novalidate>
+          <div id="gate-paso1">
+            <label for="nombre">Tu nombre</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" autocomplete="name" required />
+            <label for="telefono">Tu número de WhatsApp</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="0412-1234567" autocomplete="tel" inputmode="tel" required />
+            <p class="field-hint">Escríbelo como quieras: con o sin +58, con o sin guiones.</p>
+            <label for="clave">Tu clave</label>
+            <input type="password" id="clave" name="clave" placeholder="Tu clave de alumna" autocomplete="current-password" required />
+            <p class="field-hint">Tu clave va en MAYÚSCULAS, tal como te la envié.</p>
+          </div>
+          <div id="gate-paso2" hidden>
+            <p class="gate-step-note">¡Ya casi! Son 4 preguntas cortas (2 minutos) y es solo esta primera vez. Tus respuestas son solo para mí, para preparar los próximos cursos.</p>
+            <label for="quien">¿Quién eres y qué vendes?</label>
+            <textarea id="quien" name="quien" placeholder="Tu nombre, tu emprendimiento, qué vendes o qué servicio ofreces"></textarea>
+            <label for="cursos">¿Qué cursos futuros te gustaría tomar conmigo?</label>
+            <textarea id="cursos" name="cursos" placeholder="Cuéntame qué temas o cursos te gustaría que diera próximamente"></textarea>
+            <label for="precio">¿Cuánto pagarías por un curso conmigo?</label>
+            <select id="precio" name="precio">
+              <option value="" selected>Elige un precio…</option>
+              <option value="$5">$5</option>
+              <option value="$10">$10</option>
+              <option value="$15">$15</option>
+              <option value="$20">$20</option>
+              <option value="$25">$25</option>
+              <option value="$30">$30</option>
+              <option value="$40">$40</option>
+              <option value="Otro">Otro</option>
+            </select>
+            <label for="resena">¿Qué te pareció haber hecho un curso conmigo? <span style="font-weight:600;">(opcional)</span></label>
+            <textarea id="resena" name="resena" placeholder="En una frase, si quieres"></textarea>
+          </div>
+          <div class="gate-error" id="gate-error" role="alert"></div>
+          <button type="submit" class="btn btn-yellow" id="gate-submit">Entrar a mis regalos</button>
+        </form>
+        <p class="gate-help">¿Tu número no entra o no estás registrada?<br />
+          <a href="https://wa.me/584228822885?text=Hola%20Fran%2C%20soy%20alumna%20de%20Zamora%20y%20no%20puedo%20entrar%20a%20la%20p%C3%A1gina%20de%20regalos%20con%20mi%20tel%C3%A9fono." target="_blank" rel="noopener">Escríbeme por WhatsApp y lo revisamos</a>
+        </p>
+        <p class="gate-brand">@Soyfrancreativa · Franyeli Gutiérrez</p>
+      </div>
+    </div>
+
+    <!-- ============ HUB ============ -->
+    <div class="hub" id="hub">
+      <div class="wrap">
+        <div class="topbar">
+          <span class="who" id="who"></span>
+          <button class="btn btn-ghost" id="logout" type="button">Salir</button>
+        </div>
+
+        <nav class="tabs" aria-label="Secciones de la página">
+          <button type="button" class="tab-btn active" data-view="home">Mis regalos</button>
+          <button type="button" class="tab-btn" data-view="contact">Contáctame</button>
+        </nav>
+
+        <div id="view-home">
+        <header class="hero">
+          <div class="hero-grid">
+            <div class="hero-text">
+              <span class="hero-badge">Zamora · 3 días de regalos</span>
+              <h1>Ya estoy de vuelta y te traje <span class="hl">3 regalos</span>.</h1>
+              <p>Para mis alumnas de Zamora, del curso de octubre: aquí tienes tus <strong>3 regalos</strong>, uno por día. Toca cada botón, ábrelo y léelo aquí mismo, sin salir de la página.</p>
+            </div>
+          </div>
+        </header>
+
+        <div class="progress-card">
+          <span class="num"><span id="opened-count">0</span> de 3</span>
+          <span class="lbl">regalos abiertos</span>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        </div>
+
+        <section class="block" aria-labelledby="gifts-title">
+          <div class="block-head">
+            <h2 id="gifts-title">Tus 3 regalos</h2>
+            <span>toca un regalo para abrirlo aquí mismo</span>
+          </div>
+          <div class="gift-grid" id="gifts"></div>
+        </section>
+        </div><!-- /view-home -->
+
+        <!-- ============ VISTA INTERNA DE UN REGALO ============ -->
+        <div id="view-detail" hidden>
+          <div class="detail-card">
+            <span class="day-chip" id="detail-chip">Regalo Día 1</span>
+            <h2 id="detail-title"></h2>
+            <div class="gift-content" id="detail-content"></div>
+            <div class="gift-actions" id="detail-actions"></div>
+          </div>
+          <button class="btn btn-back back-gifts" type="button">← Volver a mis regalos</button>
+        </div>
+
+        <!-- ============ VISTA CONTÁCTAME ============ -->
+        <div id="view-contact" hidden>
+          <div class="contact-card">
+            <h2>Contáctame</h2>
+            <p>¿Te pasó algo con la página, no te abre un regalo o tienes alguna duda? Escríbeme por WhatsApp y lo resolvemos juntas.</p>
+            <a class="btn btn-wa" href="https://wa.me/584228822885?text=Hola%20Fran%2C%20tengo%20una%20duda%20sobre%20los%20regalos%20de%20Zamora." target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+          </div>
+          <button class="btn btn-back back-gifts" type="button">← Volver a mis regalos</button>
+        </div>
+
+        <footer>
+          ¿Dudas con algún regalo? Escríbeme y lo vemos juntas.
+          <br />Estos regalos son solo para alumnas registradas — gracias por no compartir los enlaces fuera del grupo.
+          <br /><strong>@Soyfrancreativa</strong> · Franyeli Gutiérrez
+        </footer>
+      </div>
+    </div>
+
+    <script>
+      // ============================================================
+      // CONFIGURACIÓN DEL HUB — ZAMORA (3 días, sin video)
+      // - PORTERO: la entrada se valida en vivo contra el portero
+      //   (Apps Script) vía JSONP. Ningún teléfono ni ninguna clave
+      //   vive en esta página: el portero revisa la hoja
+      //   "Regalos Zamora - Registro de alumnas" y registra ingresos,
+      //   acciones y las respuestas del Día 1.
+      //   PEGA AQUÍ la URL /exec cuando se despliegue el portero.
+      // - PREGUNTAS DÍA 1 (integradas, sin Form aparte): la primera
+      //   vez que entras, el portero responde yaRespondio=false y la
+      //   pantalla muestra las 4 preguntas; se guardan con
+      //   accion=responder en la pestaña "Respuestas Día 1". Desde
+      //   la segunda entrada, yaRespondio=true y entras directo.
+      // - FECHAS: PENDIENTES de confirmar por Franyeli. Mientras una
+      //   fecha esté vacía (""), ese día queda abierto (sirve para
+      //   probar). Al poner las 3 fechas, el bloqueo por días se
+      //   activa solo: Día 1 en FECHA_DIA_1, Día 2 al día siguiente
+      //   y Día 3 al siguiente. Formato "AAAA-MM-DD".
+      // ============================================================
+      var PORTERO_URL = "https://script.google.com/macros/s/AKfycbyN8v1y2KrvZjSeU1H_anFCFkWmyLxYjSLBsJ9gGaPAvwN52tR5TId0h4uKLXPhpz0fPQ/exec";
+      var BLOQUEO_POR_DIA = true;
+      var FECHA_DIA_1 = "2026-12-05"; // sábado 5 dic 2026 — hoy
+      var FECHA_DIA_2 = "2026-12-06"; // domingo 6 dic 2026 — mañana
+      var FECHA_DIA_3 = "2026-12-07"; // lunes 7 dic 2026 — pasado mañana
+
+      var REGALOS = [
+        {
+          dia: 1,
+          titulo: "Plantilla TO DO Emprendedores - @soyfrancreativa",
+          tipo: "Hoja de cálculo",
+          desc: "Tu lista de pendientes de emprendedora, organizada por día y por prioridad: lo que tienes que hacer, sin que se te escape nada.",
+          url: "https://docs.google.com/spreadsheets/d/1M5GykyMj1DKFjrFdJxPq_09j48P59G5VJIkFGeUxgCk/edit?usp=drivesdk",
+          accionBoton: "Haz tu copia TO DO",
+          textoBoton: "Abrir la plantilla TO DO y hacer mi copia",
+          contenido:
+            '<h4>Cómo usar tu plantilla, en 4 pasos</h4>' +
+            '<ol class="steps">' +
+              '<li><strong>Haz tu propia copia:</strong> entra a la hoja y ve a <strong>Archivo &gt; Hacer una copia</strong>. Así la plantilla queda tuya y editable, sin tocar la original.</li>' +
+              '<li><strong>Domina el TO DO Semanal:</strong> trabaja con sus columnas: <strong>✓, Tarea, Día, Área, Prioridad, Formato y Canal, Estado, Fecha y Notas</strong>. Ojo con la regla de oro: <strong>máximo 3 urgentes por día</strong>, para que la lista te ayude y no te abrume.</li>' +
+              '<li><strong>Duplica la pestaña cada domingo:</strong> al cerrar la semana, duplica la pestaña del TO DO Semanal y empieza la nueva semana con la hoja limpia, conservando el historial de la anterior.</li>' +
+              '<li><strong>Usa el Banco de Ideas:</strong> todo lo que se te ocurra y no sea para esta semana va al Banco de Ideas, no a tu lista del día. Así no pierdes la idea ni te distraes de lo urgente.</li>' +
+            '</ol>' +
+            '<div class="callout callout-close"><p>Tu plantilla vive en la hoja de cálculo enlazada abajo: <strong>haz tu copia una sola vez</strong> y trabaja sobre ella cada semana.</p></div>'
+        },
+        {
+          dia: 2,
+          titulo: "Checklist Perfil Listo para Vender 2027 - @soyfrancreativa",
+          tipo: "Hoja de cálculo",
+          desc: "Haz tu copia, aplica la Regla de los 3 Segundos y revisa tu perfil cada trimestre con la Auditoría Trimestral 2027.",
+          url: "https://docs.google.com/spreadsheets/d/1DuA8qcgjK_fJU5tORDSooT0d36iZ-q-xNFeW86CrtqI/edit?usp=drivesdk",
+          accionBoton: "Haz tu copia Checklist",
+          textoBoton: "Abrir plantilla · Haz tu copia",
+          contenido:
+            '<h4>Cómo usar tu plantilla, en 3 pasos</h4>' +
+            '<ol class="steps">' +
+              '<li><strong>Haz tu propia copia editable:</strong> entra a la hoja y ve a <strong>Archivo &gt; Hacer una copia</strong> para poder marcar las casillas y generar tu biografía.</li>' +
+              '<li><strong>Aplica la Regla de los 3 Segundos:</strong> en menos de 3 segundos debe entenderse <strong>qué vendes, a quién ayudas y dónde hacer clic</strong>; usa la pestaña <strong>Auditoría de Perfil</strong>.</li>' +
+              '<li><strong>Auditoría Trimestral 2027:</strong> una revisión <strong>cada 3 meses</strong> para mantener el perfil activo y convirtiendo.</li>' +
+            '</ol>' +
+            '<div class="callout callout-close"><p>Revisa este checklist una vez al trimestre en 2027. Un perfil claro no solo se ve más bonito: te ahorra responder preguntas básicas y atrae clientes listos para comprar.</p></div>'
+        },
+        {
+          dia: 3,
+          titulo: "Lista de prompts: De Gemini a Canva (Guía 2027)",
+          tipo: "Guía de prompts",
+          desc: "Prompts listos para copiar y pegar: pídele a Gemini lo que necesitas y llévalo directo a tus diseños en Canva. La guía completa está en el documento.",
+          url: "https://docs.google.com/document/d/1evTFFjWwUjSjttnId4wb7qJoblICG6b0RD0yH5purlM/edit?usp=sharing",
+          accionBoton: "Abrió guía de prompts",
+          textoBoton: "Abrir la guía de prompts",
+          contenido:
+            '<h4>Lista de prompts: De Gemini a Canva (Guía 2027)</h4>' +
+            '<p>Cómo conectar Gemini con @Canva para generar piezas visuales editables y textos listos para publicar en minutos, sin importar tu rubro.</p>' +
+            '<p>Recurso práctico creado por @soyfrancreativa</p>' +
+            '<h4>La Fórmula de 4 ingredientes para un buen prompt</h4>' +
+            '<ul>' +
+              '<li><strong>Rol:</strong> quién quieres que sea Gemini (ej. "Actúa como estratega de marketing y diseñador de contenido").</li>' +
+              '<li><strong>Contexto:</strong> qué vendes, a quién ayudas y qué problema resuelves.</li>' +
+              '<li><strong>Formato exacto para Canva:</strong> cuántas láminas, cuántas palabras máximo por bloque y si necesitas una tabla o lista.</li>' +
+              '<li><strong>Tono y límites:</strong> lenguaje humano, cercano y sin clichés publicitarios.</li>' +
+            '</ul>' +
+            '<h4>Tu atajo secreto antes de empezar (el "Mini-Perfil")</h4>' +
+            '<p>Guarda en las notas de tu celular un párrafo fijo de 3 líneas con los datos de tu negocio. Pégalo al inicio de cualquier conversación con Gemini antes de usar los prompts de esta guía:</p>' +
+            '<div class="copy-block" id="d3-mini"><p>"Mi negocio se llama [Nombre]. Vendo [producto o servicio] dirigido a [tipo de cliente ideal] que busca [beneficio principal] y sufre con [problema principal]. Mi tono de marca es [ej.: cercano, práctico y directo]. Mis colores de marca son [colores] y mi estilo visual es [ej.: limpio, moderno y minimalista]."</p></div>' +
+            '<button type="button" class="btn btn-copy" data-copy-target="d3-mini">Copiar el Mini-Perfil</button>' +
+            '<h4>En la guía completa tienes 8 prompts "Copiar y Pegar"</h4>' +
+            '<p>Carrusel educativo, secuencia de historias de venta, post de imagen única y más — todos con el flujo directo Gemini + @Canva. Ábrela con el botón de abajo.</p>'
+        }
+      ];
+
+      var opened = {}; // estado en memoria de esta sesión (no se guarda)
+      var diaActual = 0;
+      var sesion = { nombre: "", telefono: "", clave: "" };
+      // Normaliza el teléfono como el portero: solo dígitos, sin 58, con 0 inicial.
+      function normalizarTelefono(v) {
+        var d = String(v || "").replace(/\D/g, "");
+        if (d.length === 12 && d.indexOf("58") === 0) d = d.substring(2);
+        if (d.length === 10 && ["412","414","416","424","422","426"].indexOf(d.substring(0, 3)) !== -1) d = "0" + d;
+        return d;
+      }
+      var enPaso2 = false; // true cuando ya validamos y faltan las preguntas
+
+      // Llamada JSONP genérica al portero (etiqueta <script>).
+      function porteroLlamar(params) {
+        return new Promise(function (resolve, reject) {
+          var cbName = "zamoraCb" + Date.now() + Math.floor(Math.random() * 1000000);
+          var script = document.createElement("script");
+          var terminado = false;
+          function limpiar() {
+            if (terminado) return;
+            terminado = true;
+            clearTimeout(timer);
+            try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+            if (script.parentNode) script.parentNode.removeChild(script);
+          }
+          var timer = setTimeout(function () { limpiar(); reject(new Error("sin respuesta del portero")); }, 15000);
+          window[cbName] = function (data) { limpiar(); resolve(data); };
+          script.onerror = function () { limpiar(); reject(new Error("error al cargar el portero")); };
+          var qs = Object.keys(params).map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]); }).join("&");
+          script.src = PORTERO_URL + "?" + qs + "&callback=" + cbName;
+          document.body.appendChild(script);
+        });
+      }
+      function porteroValidar(nombre, telefono, clave) {
+        return porteroLlamar({ accion: "validar", nombre: nombre, telefono: telefono, clave: clave });
+      }
+      function porteroResponder(d) {
+        return porteroLlamar({ accion: "responder", nombre: d.nombre, telefono: d.telefono, clave: d.clave, quien: d.quien, cursos: d.cursos, precio: d.precio, resena: d.resena });
+      }
+
+      // Registra una acción en la pestaña Acciones (dispara y olvida).
+      function registrarAccion(accionDetalle, detalle, dia) {
+        if (!sesion.telefono || !PORTERO_URL) return;
+        try {
+          var cbName = "zamoraReg" + Date.now() + Math.floor(Math.random() * 1000000);
+          var script = document.createElement("script");
+          function limpiar() {
+            try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+            if (script.parentNode) script.parentNode.removeChild(script);
+          }
+          window[cbName] = function () { limpiar(); };
+          script.onerror = function () { limpiar(); };
+          setTimeout(limpiar, 30000);
+          script.src = PORTERO_URL + "?accion=registrar&accion_detalle=" + encodeURIComponent(accionDetalle) + "&detalle=" + encodeURIComponent(detalle || "") + "&dia=" + encodeURIComponent(dia || "") + "&nombre=" + encodeURIComponent(sesion.nombre) + "&telefono=" + encodeURIComponent(sesion.telefono) + "&callback=" + cbName;
+          document.body.appendChild(script);
+        } catch (err) { /* el registro nunca frena la página */ }
+      }
+
+      var FECHAS = { 1: FECHA_DIA_1, 2: FECHA_DIA_2, 3: FECHA_DIA_3 };
+      function fechaAbreDia(dia) {
+        var f = FECHAS[dia];
+        return f ? new Date(f + "T00:00:00") : null;
+      }
+      function diaDesbloqueado(dia) {
+        if (!BLOQUEO_POR_DIA) return true;
+        var f = fechaAbreDia(dia);
+        if (!f) return true; // fecha pendiente: abierto (para probar)
+        return new Date() >= f;
+      }
+      function textoDesbloqueo(dia) {
+        var f = fechaAbreDia(dia);
+        return f ? f.toLocaleDateString("es-VE", { day: "numeric", month: "long" }) : "";
+      }
+
+      var ICONO_CHECK = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+      var ICONO_CANDADO = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.4" fill="currentColor" stroke="none"/></svg>';
+
+      function mostrarVista(nombre) {
+        document.getElementById("view-home").hidden = nombre !== "home";
+        document.getElementById("view-detail").hidden = nombre !== "detail";
+        document.getElementById("view-contact").hidden = nombre !== "contact";
+        document.querySelectorAll(".tab-btn").forEach(function (b) {
+          var v = b.getAttribute("data-view");
+          b.classList.toggle("active", v === nombre || (nombre === "detail" && v === "home"));
+        });
+        window.scrollTo(0, 0);
+      }
+      function entrarHub(nombre) {
+        sesion.nombre = nombre;
+        document.getElementById("who").textContent = "Hola, " + sesion.nombre;
+        document.getElementById("gate").style.display = "none";
+        document.getElementById("hub").classList.add("open");
+        renderRegalos();
+        window.scrollTo(0, 0);
+      }
+      function marcarAbierto(dia) {
+        if (!opened[dia]) { opened[dia] = true; actualizarProgreso(); renderRegalos(); }
+      }
+      function abrirRegalo(dia) {
+        if (!diaDesbloqueado(dia)) return;
+        var r = null;
+        REGALOS.forEach(function (x) { if (x.dia === dia) r = x; });
+        if (!r) return;
+        diaActual = r.dia;
+        document.getElementById("detail-chip").textContent = "Regalo Día " + r.dia + " de 3";
+        document.getElementById("detail-title").textContent = r.titulo;
+        document.getElementById("detail-content").innerHTML = r.contenido;
+        var act = document.getElementById("detail-actions");
+        if (r.url) {
+          act.innerHTML = '<a class="btn btn-doc-main" href="' + r.url + '" target="_blank" rel="noopener">' + r.textoBoton + '</a>';
+          act.querySelector("a").addEventListener("click", function () { registrarAccion(r.accionBoton, "", "Día " + r.dia); });
+        } else { act.innerHTML = ""; }
+        registrarAccion("Abrió Regalo Día " + r.dia, "", "Día " + r.dia);
+        marcarAbierto(dia);
+        mostrarVista("detail");
+      }
+      function renderRegalos() {
+        var cont = document.getElementById("gifts");
+        cont.innerHTML = "";
+        REGALOS.forEach(function (r) {
+          var bloqueado = !diaDesbloqueado(r.dia);
+          var b = document.createElement("button");
+          b.type = "button";
+          if (bloqueado) {
+            b.className = "gift-btn locked";
+            b.disabled = true;
+            b.setAttribute("aria-label", "Regalo del día " + r.dia + ", bloqueado. Se desbloquea el " + textoDesbloqueo(r.dia));
+            b.setAttribute("aria-disabled", "true");
+            b.innerHTML =
+              '<span class="gift-lock-icon" aria-hidden="true">' + ICONO_CANDADO + '</span>' +
+              '<span>REGALO DÍA ' + r.dia + '</span>' +
+              '<span class="gift-lock-date" style="font-weight:800;">Muy pronto</span>' +
+              '<span class="gift-lock-date">Se desbloquea el ' + textoDesbloqueo(r.dia) + '</span>';
+          } else {
+            b.className = "gift-btn" + (opened[r.dia] ? " opened" : "");
+            b.setAttribute("aria-label", "Abrir el regalo del día " + r.dia);
+            b.innerHTML =
+              '<span class="gift-emoji" aria-hidden="true">🎁</span>' +
+              '<span>REGALO DÍA ' + r.dia + '</span>' +
+              (opened[r.dia] ? '<span class="gift-opened">' + ICONO_CHECK + 'Ya lo abriste</span>' : '');
+            b.addEventListener("click", function () { abrirRegalo(r.dia); });
+          }
+          cont.appendChild(b);
+        });
+      }
+      function actualizarProgreso() {
+        var n = Object.keys(opened).length;
+        document.getElementById("opened-count").textContent = n;
+        document.getElementById("progress-fill").style.width = (n / REGALOS.length * 100) + "%";
+      }
+
+      // ---------- Puerta de acceso: paso 1 (credenciales) -> paso 2 (preguntas, solo 1a vez) ----------
+      var form = document.getElementById("gate-form");
+      var errorBox = document.getElementById("gate-error");
+      var submitBtn = document.getElementById("gate-submit");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!PORTERO_URL) {
+          errorBox.textContent = "La página todavía no está conectada al portero (falta pegar la URL /exec).";
+          errorBox.classList.add("show");
+          return;
+        }
+        if (!enPaso2) {
+          var nombre = document.getElementById("nombre").value.trim();
+          var telefono = normalizarTelefono(document.getElementById("telefono").value);
+          var clave = document.getElementById("clave").value.trim();
+          if (!nombre || !telefono || !clave) {
+            errorBox.textContent = "Completa tu nombre, tu número de WhatsApp y tu clave para entrar.";
+            errorBox.classList.add("show");
+            return;
+          }
+          errorBox.classList.remove("show");
+          submitBtn.disabled = true;
+          var textoBoton = submitBtn.textContent;
+          submitBtn.textContent = "Entrando…";
+          porteroValidar(nombre, telefono, clave)
+            .then(function (data) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = textoBoton;
+              if (data && data.ok) {
+                sesion.nombre = data.nombre || nombre;
+                sesion.telefono = telefono;
+                sesion.clave = clave;
+                if (data.yaRespondio) {
+                  entrarHub(sesion.nombre);
+                } else {
+                  // Primera entrada: mostrar las 4 preguntas en esta misma pantalla
+                  enPaso2 = true;
+                  document.getElementById("gate-paso1").hidden = true;
+                  document.getElementById("gate-paso2").hidden = false;
+                  submitBtn.textContent = "Guardar y entrar a mis regalos";
+                  window.scrollTo(0, 0);
+                }
+              } else {
+                errorBox.textContent = (data && data.motivo) ? data.motivo : "No se pudo entrar. Revisa tus datos e inténtalo de nuevo.";
+                errorBox.classList.add("show");
+              }
+            })
+            .catch(function () {
+              submitBtn.disabled = false;
+              submitBtn.textContent = textoBoton;
+              errorBox.textContent = "No se pudo conectar, inténtalo de nuevo";
+              errorBox.classList.add("show");
+            });
+        } else {
+          var quien = document.getElementById("quien").value.trim();
+          var cursos = document.getElementById("cursos").value.trim();
+          var precio = document.getElementById("precio").value;
+          var resena = document.getElementById("resena").value.trim();
+          if (!quien || !cursos || !precio) {
+            errorBox.textContent = "Cuéntanos quién eres, qué cursos quieres y cuánto pagarías (la reseña es opcional).";
+            errorBox.classList.add("show");
+            return;
+          }
+          errorBox.classList.remove("show");
+          submitBtn.disabled = true;
+          var textoBoton2 = submitBtn.textContent;
+          submitBtn.textContent = "Guardando…";
+          porteroResponder({ nombre: sesion.nombre, telefono: sesion.telefono, clave: sesion.clave, quien: quien, cursos: cursos, precio: precio, resena: resena })
+            .then(function (data) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = textoBoton2;
+              if (data && data.ok) {
+                registrarAccion("Respondió preguntas Día 1", "", "Día 1");
+                entrarHub(sesion.nombre);
+              } else {
+                errorBox.textContent = (data && data.motivo) ? data.motivo : "No se pudieron guardar tus respuestas. Inténtalo de nuevo.";
+                errorBox.classList.add("show");
+              }
+            })
+            .catch(function () {
+              submitBtn.disabled = false;
+              submitBtn.textContent = textoBoton2;
+              errorBox.textContent = "No se pudo conectar, inténtalo de nuevo";
+              errorBox.classList.add("show");
+            });
+        }
+      });
+
+      document.getElementById("logout").addEventListener("click", function () {
+        sesion.nombre = ""; sesion.telefono = ""; sesion.clave = ""; enPaso2 = false;
+        document.getElementById("gate-paso1").hidden = false;
+        document.getElementById("gate-paso2").hidden = true;
+        submitBtn.textContent = "Entrar a mis regalos";
+        mostrarVista("home");
+        document.getElementById("hub").classList.remove("open");
+        document.getElementById("gate").style.display = "flex";
+        window.scrollTo(0, 0);
+      });
+      document.querySelectorAll(".tab-btn").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var vista = b.getAttribute("data-view");
+          if (vista === "contact") registrarAccion("Abrió Contáctame", "", "");
+          mostrarVista(vista);
+        });
+      });
+      document.querySelectorAll(".back-gifts").forEach(function (b) {
+        b.addEventListener("click", function () { mostrarVista("home"); });
+      });
+      // Botones de copiar (Mini-Perfil del Día 3)
+      document.addEventListener("click", function (e) {
+        var b = e.target && e.target.closest ? e.target.closest(".btn-copy") : null;
+        if (!b) return;
+        var target = document.getElementById(b.getAttribute("data-copy-target"));
+        if (!target) return;
+        var texto = target.innerText || target.textContent;
+        function listo() {
+          var t = b.textContent;
+          b.textContent = "¡Copiado!";
+          setTimeout(function () { b.textContent = t; }, 1800);
+          registrarAccion("Copió Mini-Perfil", "", "Día 3");
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(texto).then(listo).catch(function () { listo(); });
+        } else { listo(); }
+      });
+      renderRegalos();
+    </script>
+  </body>
+</html>
