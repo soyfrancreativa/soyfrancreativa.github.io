@@ -435,7 +435,12 @@
       .gate-card textarea { min-height: 74px; resize: vertical; }
       .gate-card textarea:focus, .gate-card select:focus { outline: 3px solid var(--yellow); outline-offset: 1px; border-color: transparent; }
       .gate-step-note { background: var(--warn-bg); color: #5c4300; border-radius: 12px; padding: 12px 14px; font-size: .88rem; line-height: 1.5; font-weight: 600; margin: 0 0 6px; }
-      .field-hint { font-size: .82rem; color: var(--ink-soft); font-weight: 600; margin: -4px 0 0; }       .check-list { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 4px; }       .check-item { display: flex; gap: 10px; align-items: flex-start; background: var(--surface-2); border: 2px solid var(--line); border-radius: 12px; padding: 11px 13px; font-size: .94rem; font-weight: 600; color: var(--ink); cursor: pointer; line-height: 1.4; }       .check-item input[type="checkbox"] { width: 20px; height: 20px; margin-top: 1px; flex-shrink: 0; accent-color: var(--bg-soft); cursor: pointer; }       .check-item small { display: block; font-weight: 600; color: var(--ink-soft); font-size: .82rem; }       .check-otro { width: 100%; font: inherit; font-size: .94rem; padding: 10px 13px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface-2); color: var(--ink); margin-top: 2px; }
+      .field-hint { font-size: .82rem; color: var(--ink-soft); font-weight: 600; margin: -4px 0 0; }
+      .check-list { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 4px; }
+      .check-item { display: flex; gap: 10px; align-items: flex-start; background: var(--surface-2); border: 2px solid var(--line); border-radius: 12px; padding: 11px 13px; font-size: .94rem; font-weight: 600; color: var(--ink); cursor: pointer; line-height: 1.4; }
+      .check-item input[type="checkbox"] { width: 20px; height: 20px; margin-top: 1px; flex-shrink: 0; accent-color: var(--bg-soft); cursor: pointer; }
+      .check-item small { display: block; font-weight: 600; color: var(--ink-soft); font-size: .82rem; }
+      .check-otro { width: 100%; font: inherit; font-size: .94rem; padding: 10px 13px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface-2); color: var(--ink); margin-top: 2px; }
 </style>
   </head>
   <body>
@@ -469,11 +474,17 @@
             <label for="quien">¿Quién eres y qué vendes?</label>
             <textarea id="quien" name="quien" placeholder="Tu nombre, tu emprendimiento, qué vendes o qué servicio ofreces"></textarea>
             <label>¿Qué cursos futuros te gustaría tomar conmigo? <span style="font-weight:600;">(marca todos los que quieras)</span></label>
-            <div class="check-list" id="cursos-lista"> <label class="check-item"><input type="checkbox" name="cursos" value="Crea, Lanza y Vende" /> Crea, Lanza y Vende <small>Para crear, lanzar y vender tu producto desde cero</small></label>  <label class="check-item"><input type="checkbox" name="cursos" value="Fotos y videos para emprendedores (CapCut)" /> Captura y edita como un PRO tus videos <small>Técnicas y edición en programas como CapCut</small></label> <label class="check-item"><input type="checkbox" name="cursos" value="IA para emprendedoras + TU MARCA, EN MODO PRO" /> TU MARCA, EN MODO PRO <small>Crea todo en 1 solo día: Logo, Brandkit, desarrolla tu app de calendario de contenido, crea una imagen fija, un carrusel y un video con IA, y mucho más.</small></label> <label class="check-item"><input type="checkbox" name="cursos" value="Asesorías personalizadas" /> Asesorías personalizadas <small>Acompañamiento 1 a 1 para tu negocio y tu marketing</small></label> <label class="check-item"><input type="checkbox" name="cursos" value="Otro" id="cursos-otro-check" /> Otro</label> <input type="text" class="check-otro" id="cursos-otro-texto" placeholder="¿Cuál otro? Escríbelo aquí" /> </div>
+            <div class="check-list" id="cursos-lista">
+              <label class="check-item"><input type="checkbox" name="cursos" value="Crea, Lanza y Vende" /> Crea, Lanza y Vende <small>Para crear, lanzar y vender tu producto desde cero</small></label>
+              <label class="check-item"><input type="checkbox" name="cursos" value="Fotos y videos para emprendedores (CapCut)" /> Captura y edita como un PRO tus videos <small>Técnicas y edición en programas como CapCut</small></label>
+              <label class="check-item"><input type="checkbox" name="cursos" value="IA para emprendedoras + TU MARCA, EN MODO PRO" /> TU MARCA, EN MODO PRO <small>Crea todo en 1 solo día: Logo, Brandkit, desarrolla tu app de calendario de contenido, crea una imagen fija, un carrusel y un video con IA, y mucho más.</small></label>
+              <label class="check-item"><input type="checkbox" name="cursos" value="Asesorías personalizadas" /> Asesorías personalizadas <small>Acompañamiento 1 a 1 para tu negocio y tu marketing</small></label>
+              <label class="check-item"><input type="checkbox" name="cursos" value="Otro" id="cursos-otro-check" /> Otro</label>
+              <input type="text" class="check-otro" id="cursos-otro-texto" placeholder="¿Cuál otro? Escríbelo aquí" />
+            </div>
             <label for="precio">¿Cuánto pagarías por un curso conmigo?</label>
             <select id="precio" name="precio">
               <option value="" selected>Elige un precio…</option>
-              
               <option value="$10">$10</option>
               <option value="$15">$15</option>
               <option value="$20">$20</option>
@@ -629,14 +640,19 @@
           dia: 3,
           titulo: "Lista de prompts: De Gemini a Canva (Guía 2027)",
           tipo: "Guía de prompts",
-          desc: "Prompts listos para copiar y pegar: pídele a Gemini lo que necesitas y llévalo directo a tus diseños en Canva. La guía completa está en el documento.",
-          url: "https://docs.google.com/document/d/1evTFFjWwUjSjttnId4wb7qJoblICG6b0RD0yH5purlM/edit?usp=sharing",
+          desc: "Toda la guía escrita aquí en la página: 8 prompts listos para copiar y pegar, sin abrir ningún documento.",
+          url: "",
           accionBoton: "Abrió guía de prompts",
           textoBoton: "Abrir la guía de prompts",
           contenido:
             '<h4>Lista de prompts: De Gemini a Canva (Guía 2027)</h4>' +
             '<p>Cómo conectar Gemini con @Canva para generar piezas visuales editables y textos listos para publicar en minutos, sin importar tu rubro.</p>' +
             '<p>Recurso práctico creado por @soyfrancreativa</p>' +
+            '<h4>Sección 1: ¿Qué es un Prompt y por qué funciona este flujo?</h4>' +
+            '<p>Un Prompt es la instrucción exacta que le das a una Inteligencia Artificial (como Gemini) para obtener el resultado que necesitas.</p>' +
+            '<p>El error más común al usar IA para redes sociales es pedir cosas demasiado vagas (como "hazme un post para vender"). Esto produce textos largos, genéricos y robóticos que luego no caben en una plantilla de Canva y terminan haciendo perder más tiempo del que ahorran.</p>' +
+            '<p>Además, gracias a la integración directa entre Gemini y Canva, ya no solo puedes pedir textos para copiar y pegar, sino invocar a @Canva dentro del chat para que genere propuestas visuales editables (incluso aplicando tus colores o Kit de Marca).</p>' +
+            '<p>Para evitar esto y lograr que Gemini trabaje como tu asistente directo de diseño, utilizaremos la Fórmula de 4 ingredientes para un buen prompt:</p>' +
             '<h4>La Fórmula de 4 ingredientes para un buen prompt</h4>' +
             '<ul>' +
               '<li><strong>Rol:</strong> quién quieres que sea Gemini (ej. "Actúa como estratega de marketing y diseñador de contenido").</li>' +
@@ -644,12 +660,87 @@
               '<li><strong>Formato exacto para Canva:</strong> cuántas láminas, cuántas palabras máximo por bloque y si necesitas una tabla o lista.</li>' +
               '<li><strong>Tono y límites:</strong> lenguaje humano, cercano y sin clichés publicitarios.</li>' +
             '</ul>' +
-            '<h4>Tu atajo secreto antes de empezar (el "Mini-Perfil")</h4>' +
-            '<p>Guarda en las notas de tu celular un párrafo fijo de 3 líneas con los datos de tu negocio. Pégalo al inicio de cualquier conversación con Gemini antes de usar los prompts de esta guía:</p>' +
+            '<h4>Sección 2: Cómo conectar tu cuenta de Canva con Gemini (Paso a paso)</h4>' +
+            '<p>Para que Gemini genere las piezas visuales directamente en Canva, solo debes vincular ambas cuentas una sola vez:</p>' +
+            '<ol class="steps">' +
+              '<li>Abre Gemini desde tu navegador con tu cuenta personal de Google.</li>' +
+              '<li>Ve a Configuración → Personal Intelligence → Aplicaciones conectadas (Connected Apps) → Otros → Canva.</li>' +
+              '<li>Activa el interruptor e inicia sesión en tu cuenta de Canva para autorizar la conexión.</li>' +
+              '<li>Al escribir tu prompt, inicia siempre mencionando @Canva y especifica el formato y el estilo visual que deseas (puedes mencionar tu Kit de Marca si lo tienes configurado).</li>' +
+            '</ol>' +
+            '<div class="callout callout-close"><p><strong>Nota práctica:</strong> Si tu cuenta no tiene habilitadas las aplicaciones conectadas o prefieres elegir tu propia plantilla manualmente en Canva, simplemente borra \'@Canva\' del inicio del prompt y pídele que te entregue solo los textos estructurados: funcionará igual de bien para copiar y pegar.</p></div>' +
+            '<h4>Sección 3: Tu atajo secreto antes de empezar (El "Mini-Perfil")</h4>' +
+            '<p>Te recomiendo guardar en las notas de tu celular un párrafo fijo de 3 líneas con los datos de tu negocio. Pégalo al inicio de cualquier conversación con Gemini antes de ingresar los prompts de esta guía:</p>' +
             '<div class="copy-block" id="d3-mini"><p>"Mi negocio se llama [Nombre]. Vendo [producto o servicio] dirigido a [tipo de cliente ideal] que busca [beneficio principal] y sufre con [problema principal]. Mi tono de marca es [ej.: cercano, práctico y directo]. Mis colores de marca son [colores] y mi estilo visual es [ej.: limpio, moderno y minimalista]."</p></div>' +
             '<button type="button" class="btn btn-copy" data-copy-target="d3-mini">Copiar el Mini-Perfil</button>' +
-            '<h4>En la guía completa tienes 8 prompts "Copiar y Pegar"</h4>' +
-            '<p>Carrusel educativo, secuencia de historias de venta, post de imagen única y más — todos con el flujo directo Gemini + @Canva. Ábrela con el botón de abajo.</p>'
+            '<h4>Sección 4: 8 Prompts "Copiar y Pegar" (Flujo Directo Gemini + @Canva)</h4>' +
+            '<h4>Prompt 1: Carrusel educativo (5 láminas listas en Canva)</h4>' +
+            '<p><strong>Pieza en Canva:</strong> Carrusel de Instagram / TikTok (formato 4:5 o cuadrado).</p>' +
+            '<p><strong>Prompt listo para copiar:</strong></p>' +
+            '<div class="copy-block" id="d3-p1"><p>"@Canva crea un diseño de carrusel educativo de 5 láminas en formato vertical 4:5 con estilo [ej.: limpio y minimalista] y colores [tus colores de marca] para mi negocio de [tu rubro/producto], dirigido a [tu cliente ideal], sobre el tema: [escribe tu tema o duda frecuente].<br />Estructura obligatoria:<br />Lámina 1 (Portada): Gancho de máximo 8 palabras que detenga el scroll + subtítulo de máximo 6 palabras.<br />Láminas 2, 3 y 4 (Desarrollo): 1 título corto (máx. 5 palabras) + explicación breve (máx. 18 palabras) + ícono o elemento visual acorde.<br />Lámina 5 (Cierre): Llamado a la acción claro para que comenten, guarden o me escriban por [WhatsApp/DM].<br />Usa un tono humano, directo y letra legible desde el celular. Además del diseño, redacta aparte el texto de la descripción (caption) en máximo 4 líneas."</p></div>' +
+            '<button type="button" class="btn btn-copy" data-copy-target="d3-p1">Copiar el prompt 1</button>' +
+            '<p><strong>Tip de Canva:</strong> Abre el diseño generado en Canva, verifica que ninguna tipografía quede por debajo de 24 pt y ajusta tu logo o usuario en la esquina inferior.</p>' +
+            '<h4>Prompt 2: Secuencia de 4 Historias de Venta (Estructura AIDA)</h4>' +
+            '<p><strong>Pieza en Canva:</strong> Secuencia de Historias (formato 9:16).</p>' +
+            '<p><strong>Prompt listo para copiar:</strong></p>' +
+            '<div class="copy-block" id="d3-p2"><p>"@Canva crea una secuencia de 4 historias verticales (formato 9:16) con estética [tu estilo visual] y colores [tus colores] para vender [tu producto/servicio] sin sonar invasivo. Mi cliente ideal sufre con este problema: [escribe el problema].<br />Incluye máximo 15 palabras por historia y deja espacio libre arriba y abajo para stickers de Instagram:<br />Historia 1 (Atención): Pregunta o frase que conecte con el problema + espacio para encuesta (Sí / No).<br />Historia 2 (Interés): Explica brevemente por qué ocurre ese problema o qué pasa si no lo resuelven.<br />Historia 3 (Deseo): Presenta mi [producto/servicio] mostrando 3 beneficios concretos en viñetas cortas.<br />Historia 4 (Acción): Invitación directa a escribirme la palabra [PALABRA CLAVE] o tocar el enlace."</p></div>' +
+            '<button type="button" class="btn btn-copy" data-copy-target="d3-p2">Copiar el prompt 2</button>' +
+            '<p><strong>Tip de Canva:</strong> Al abrirlo en Canva, reemplaza las imágenes de referencia por fotos o videos reales de tu producto y deja libre el tercio inferior para los botones de Instagram.</p>' +
+            '<h4>Prompt 3: Post de Imagen Única (Comparativa "Mito vs. Realidad" o "Antes vs. Después")</h4>' +
+            '<p><strong>Pieza en Canva:</strong> Post de una sola lámina (4:5 o 1:1) dividido en dos columnas.</p>' +
+            '<p><strong>Prompt listo para copiar:</strong></p>' +
+            '<div class="copy-block" id="d3-p3"><p>"@Canva diseña un post de una sola imagen (formato 4:5) dividido en dos columnas comparativas con estilo [tu estilo] sobre [tu producto/servicio o tema].<br />Elige el enfoque que mejor funcione (\'Mito vs. Realidad\' o \'Cómo lo hacen mal vs. Cómo hacerlo bien\') e incluye:<br />Un titular superior de máximo 7 palabras.<br />Columna izquierda (en tono neutro): 3 puntos de máximo 8 palabras cada uno.<br />Columna derecha (en mi color principal de marca): 3 puntos de máximo 8 palabras cada uno.<br />Una frase corta de cierre al pie de la imagen.<br />Usa lenguaje sencillo, sin tecnicismos."</p></div>' +
+            '<button type="button" class="btn btn-copy" data-copy-target="d3-p3">Copiar el prompt 3</button>' +
+            '<p><strong>Tip de Canva:</strong> Revisa en Canva el contraste entre el texto y el color de fondo en ambas columnas para asegurar lectura inmediata en el celular.</p>' +
+            '<h4>Prompt 4: Portadas llamativas para Reels o TikTok (Miniaturas)</h4>' +
+            '<p><strong>Pieza en Canva:</strong> Plantilla de portada vertical para Reels/TikTok con texto centrado.</p>' +
+            '<p><strong>Prompt listo para copiar:</strong></p>' +
+            '<div class="copy-block" id="d3-p4"><p>"@Canva crea 3 opciones de portada vertical (9:16) para un video corto sobre [explica en 1 frase de qué trata tu video] para mi negocio de [tu rubro], con estilo [tu estilo] y colores [tus colores].<br />Reglas obligatorias:<br />Título centrado de máximo 5 palabras que genere curiosidad real sin ser engañoso.<br />Resalta 1 o 2 palabras clave en negrita o con un color de acento.<br />Mantén todo el texto concentrado en la zona central para que no se corte en la cuadrícula del perfil."</p></div>' +
+            '<button type="button" class="btn btn-copy" data-copy-target="d3-p4">Copiar el prompt 4</button>' +
+            '<p><strong>Tip de Canva:</strong> Mantén el título estrictamente dentro del cuadrado central de la plantilla y cambia el fondo por una foto congelada de tu video.</p>' +
+            '<h4>Prompt 5: Flyer o Post de Promoción / Oferta (Sin caer en guerra de precios)</h4>' +
+            '<p><strong>Pieza en Canva:</strong> Afiche digital de oferta o lanzamiento.</p>' +
+            '<p><strong>Prompt listo para copiar:</strong></p>' +
+            '<div class="copy-block" id="d3-p5"><p>"@Canva diseña un flyer limpio y moderno (formato 4:5) con colores [tus colores] para lanzar esta oferta en mi negocio de [tu rubro]: [describe qué incluye, precio o beneficio y fecha límite].<br />Organiza el diseño con jerarquía visual clara:<br />Cintillo superior (cupos limitados o fecha, máx. 4 palabras).<br />Titular principal grande enfocado en el beneficio, no solo en el descuento (máx. 7 palabras).<br />Lista de 3 cosas concretas que incluye la oferta (máx. 6 palabras cada una).<br />Botón visual de llamado a la acción (máx. 4 palabras).<br />Evita frases gastadas como \'¡Aprovecha ya!\' o \'Super oferta imperdible\'."</p></div>' +
+            '<button type="button" class="btn btn-copy" data-copy-target="d3-p5">Copiar el prompt 5</button>' +
+            '<p><strong>Tip de Canva:</strong> Verifica al abrirlo en Canva que el Titular sea el elemento más grande, los 3 beneficios en tamaño medio y los detalles secundarios en tamaño pequeño.</p>' +
+            '<h4>Prompt 6: Testimonio o Caso de Éxito (Prueba Social que vende)</h4>' +
+            '<p><strong>Pieza en Canva:</strong> Plantilla de "Reseña de cliente" o "Antes y Después".</p>' +
+            '<p><strong>Prompt listo para copiar:</strong></p>' +
+            '<div class="copy-block" id="d3-p6"><p>"@Canva crea un post de testimonio de cliente (formato 4:5) con fondo claro y estilo limpio usando este comentario real: \'[pega aquí el mensaje de WhatsApp o reseña de tu cliente]\'.<br />Sin inventar datos, diseña la pieza con:<br />La frase más poderosa del cliente (máx. 15 palabras) destacada entre comillas grandes.<br />Redacta un subtítulo breve de contexto (qué necesitaba el cliente y qué logró).<br />Un cierre de 1 línea invitando a otras personas con el mismo objetivo a pedir información."</p></div>' +
+            '<button type="button" class="btn btn-copy" data-copy-target="d3-p6">Copiar el prompt 6</button>' +
+            '<p><strong>Tip de Canva:</strong> Acompaña el diseño en Canva con una foto real del producto entregado o del resultado final para multiplicar la confianza.</p>' +
+            '<h4>Prompt 7: Ficha de Producto o Catálogo Rápido (Para WhatsApp e Instagram)</h4>' +
+            '<p><strong>Pieza en Canva:</strong> Tarjeta de catálogo digital (1 producto por página o imagen).</p>' +
+            '<p><strong>Prompt listo para copiar:</strong></p>' +
+            '<div class="copy-block" id="d3-p7"><p>"@Canva crea una ficha visual de catálogo digital (formato vertical 4:5) con estilo [tu estilo] y colores [tus colores] para mi producto/servicio: [nombre del producto, características básicas y precio].<br />Incluye un espacio destacado para la foto del producto y esta información escaneable:<br />Nombre atractivo o subtítulo de 4 palabras que diga qué hace.<br />\'Ideal para:\' (1 frase corta definiendo a quién le sirve).<br />3 beneficios prácticos en viñetas de máximo 7 palabras cada una.<br />Dato clave (tiempo de entrega, presentación o modalidad) y frase corta para pedirlo por WhatsApp."</p></div>' +
+            '<button type="button" class="btn btn-copy" data-copy-target="d3-p7">Copiar el prompt 7</button>' +
+            '<p><strong>Tip de Canva:</strong> Abre el diseño en Canva, sube tu foto real y duplica esa misma página para el resto de tus productos: así tendrás un catálogo 100% uniforme.</p>' +
+            '<h4>Prompt 8: Modo "Lote Rápido" (Tabla de Gemini + \'Crear varios diseños\' en Canva)</h4>' +
+            '<p><strong>Pieza en Canva:</strong> Generación masiva de 10 posts de consejos o frases en 5 minutos.</p>' +
+            '<p><strong>Nota:</strong> Este prompt se usa SIN \'@Canva\' al inicio porque primero necesitamos que Gemini genere la tabla de datos para cargarla en masa en Canva.</p>' +
+            '<p><strong>Prompt listo para copiar:</strong></p>' +
+            '<div class="copy-block" id="d3-p8"><p>"Crea una tabla con 10 ideas de contenido rápido para mi negocio de [tu rubro] dirigido a [tu cliente ideal] sobre [tema general, ej. consejos de cuidado, mitos o tips rápidos].<br />Devuélvelo estrictamente en formato de tabla con estas 3 columnas exactas:<br />Columna 1 (Título): Máximo 6 palabras.<br />Columna 2 (Consejo): Máximo 20 palabras, directo y accionable.<br />Columna 3 (CTA): Frase corta de 4 palabras para el pie de la imagen.<br />No repitas estructuras entre filas y mantén un lenguaje natural."</p></div>' +
+            '<button type="button" class="btn btn-copy" data-copy-target="d3-p8">Copiar el prompt 8</button>' +
+            '<p><strong>Tip de Canva:</strong> Copia la tabla que te dé Gemini, ve a Canva &gt; Apps &gt; "Crear varios diseños" &gt; "Ingresar datos manualmente", pega la tabla, conecta cada columna con tus cuadros de texto y genera 10 diseños automáticos en segundos.</p>' +
+            '<h4>Sección 5: 5 "Prompts de Rescate" (Cuando el diseño o el texto no encajan)</h4>' +
+            '<p>Si el primer resultado que te da Gemini no queda perfecto en tu diseño, no vuelvas a empezar; respóndele en el mismo chat con una de estas 4 frases:</p>' +
+            '<ol>' +
+              '<li>"Acorta todos los textos a la mitad; necesito que quepan en cajas de texto pequeñas en Canva."</li>' +
+              '<li>"Suena demasiado formal. Reescríbelo en un tono más cercano, natural y sin palabras de relleno."</li>' +
+              '<li>"Dame 5 opciones diferentes solo para el titular de la portada, que sean más directas y generen curiosidad."</li>' +
+              '<li>"Convierte esa misma respuesta en una tabla separando el Título, el Cuerpo y el Llamado a la Acción."</li>' +
+              '<li>"@Canva rehace este mismo diseño con un fondo más claro, tipografía más grande y menos texto en cada lámina para que se lea mejor en el celular."</li>' +
+            '</ol>' +
+            '<h4>Sección 6: Mini-Checklist de 1 minuto antes de exportar en Canva</h4>' +
+            '<ul>' +
+              '<li>☐ <strong>Legibilidad móvil:</strong> ¿Se lee cómodo en la pantalla del celular sin hacer zoom?</li>' +
+              '<li>☐ <strong>Aire gráfico:</strong> ¿Dejaste espacio vacío alrededor de los textos sin pegarlos a los bordes?</li>' +
+              '<li>☐ <strong>Consistencia de marca:</strong> ¿Usaste máximo 2 tipografías y los colores de tu marca?</li>' +
+              '<li>☐ <strong>Gancho efectivo:</strong> ¿El primer titular engancha en menos de 3 segundos?</li>' +
+            '</ul>' +
+            '<p>La Inteligencia Artificial no reemplaza tu esencia ni tu conocimiento del negocio; te quita el peso de la página en blanco para que diseñes más rápido y dediques tu tiempo a atender clientes y vender.</p>' +
+            '<p>Creado por @soyfrancreativa</p>'
         }
       ];
 
@@ -716,12 +807,12 @@
         var f = FECHAS[dia];
         return f ? new Date(f + "T00:00:00") : null;
       }
-      // Acceso completo solo para la cuenta master de Franyeli: 
-      // ve los 3 regalos desde hoy, sin esperar las fechas. Las alumnas 
-      // siguen viendo un regalo por día, según su fecha. 
-      function esMaster() { return sesion.telefono === "04123687076"; } 
+      // Acceso completo solo para la cuenta master de Franyeli:
+      // ve los 3 regalos desde hoy, sin esperar las fechas. Las alumnas
+      // siguen viendo un regalo por día, según su fecha.
+      function esMaster() { return sesion.telefono === "04123687076"; }
       function diaDesbloqueado(dia) {
-        if (esMaster()) return true; 
+        if (esMaster()) return true;
         if (!BLOQUEO_POR_DIA) return true;
         var f = fechaAbreDia(dia);
         if (!f) return true; // fecha pendiente: abierto (para probar)
@@ -864,7 +955,16 @@
             });
         } else {
           var quien = document.getElementById("quien").value.trim();
-          var cursosElegidos = []; document.querySelectorAll('#cursos-lista input[name="cursos"]:checked').forEach(function (c) { if (c.value === "Otro") { var otro = document.getElementById("cursos-otro-texto").value.trim(); cursosElegidos.push(otro ? "Otro: " + otro : "Otro"); } else { cursosElegidos.push(c.value); } }); var cursos = cursosElegidos.join(", ");
+          var cursosElegidos = [];
+          document.querySelectorAll('#cursos-lista input[name="cursos"]:checked').forEach(function (c) {
+            if (c.value === "Otro") {
+              var otro = document.getElementById("cursos-otro-texto").value.trim();
+              cursosElegidos.push(otro ? "Otro: " + otro : "Otro");
+            } else {
+              cursosElegidos.push(c.value);
+            }
+          });
+          var cursos = cursosElegidos.join(", ");
           var precio = document.getElementById("precio").value;
           var resena = document.getElementById("resena").value.trim();
           if (!quien || !cursos || !precio) {
