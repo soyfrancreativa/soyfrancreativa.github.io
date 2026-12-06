@@ -601,9 +601,9 @@
       // ============================================================
       var PORTERO_URL = "https://script.google.com/macros/s/AKfycbyN8v1y2KrvZjSeU1H_anFCFkWmyLxYjSLBsJ9gGaPAvwN52tR5TId0h4uKLXPhpz0fPQ/exec";
       var BLOQUEO_POR_DIA = true;
-      var FECHA_DIA_1 = "2026-12-05"; // sábado 5 dic 2026 — hoy
-      var FECHA_DIA_2 = "2026-12-06"; // domingo 6 dic 2026 — mañana
-      var FECHA_DIA_3 = "2026-12-07"; // lunes 7 dic 2026 — pasado mañana
+      var FECHA_DIA_1 = "2026-12-06"; // domingo 6 dic 2026 — hoy
+      var FECHA_DIA_2 = "2026-12-07"; // lunes 7 dic 2026 — mañana
+      var FECHA_DIA_3 = "2026-12-08"; // martes 8 dic 2026 — pasado mañana
 
       var REGALOS = [
         {
@@ -812,12 +812,7 @@
         var f = FECHAS[dia];
         return f ? new Date(f + "T00:00:00") : null;
       }
-      // Acceso completo solo para la cuenta master de Franyeli:
-      // ve los 3 regalos desde hoy, sin esperar las fechas. Las alumnas
-      // siguen viendo un regalo por día, según su fecha.
-      function esMaster() { return sesion.telefono === "04123687076"; }
       function diaDesbloqueado(dia) {
-        if (esMaster()) return true;
         if (!BLOQUEO_POR_DIA) return true;
         var f = fechaAbreDia(dia);
         if (!f) return true; // fecha pendiente: abierto (para probar)
